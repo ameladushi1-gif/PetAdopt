@@ -14,13 +14,19 @@ body {
     color : #444 ;
 }
 
+.logo img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
 header {
     display :flex;
     justify-content: space-between ;
     align-items: center;
     padding: 20px 8%;
     background-color:#fdf3eb;
-    box-shadow: 0 2 px 10 px rgba(0, 0 , 0 , 0.05);
+    box-shadow: 0 2px 10px rgba(0, 0 , 0 , 0.05);
 }
 
 nav ul{
@@ -74,9 +80,6 @@ nav a:hover {
     transition: 0.3s;
 }
 
-.hero-image {
-    width: 50%;
-}
 
 .hero-image {
     width: 45%;
@@ -215,4 +218,33 @@ nav a:hover {
     color: #666;
     font-size: 16px;
     line-height: 1.7;
+}
+
+.pet-categories{
+    margin-bottom: 45px;
+    padding: 15px 0;
+    
+}
+
+.pet-categories ul{
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    list-style: none;
+    gap: 35px;
+}
+
+.pet-categories a{
+    text-decoration: none;
+    color: #bd7958;
+    background-color: #f5e8df;
+    font-size: 16px;
+    padding: 10px 18px;
+    border-radius: 20px;
+    transition: 0.3s;
+    display: inline-block;
+}
+.pet-categories a:hover{
+    background-color: #d68c65;
+    color: white;
 }
