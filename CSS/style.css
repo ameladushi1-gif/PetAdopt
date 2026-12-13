@@ -388,3 +388,10 @@ nav a:hover {
     line-height: 2;
 }
 
+.empty-message {
+    color: #777;
+    font-size: 17px;
+    padding: 30px;
+    text-align: center;
+    width: 100%;
+}
