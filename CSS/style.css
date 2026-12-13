@@ -319,7 +319,7 @@ nav a:hover {
 .chat-input input {
     flex: 1;
     padding: 12px;
-    border: 1px solid #ddd;
+    border: 1px solid #dddddd;
     border-radius: 8px;
 }
 
@@ -332,6 +332,71 @@ nav a:hover {
     border-radius: 8px;
     cursor: pointer;
 }
+
+
+.profile-page {
+    min-height: 75vh;
+    padding: 50px 20px;
+    background: #fffaf5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profile-card {
+    width: 100%;
+    max-width: 470px;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.10);
+}
+
+.profile-icon {
+    font-size: 45px;
+    text-align: center;
+}
+
+.profile-card h1,
+.profile-card p {
+    text-align: center;
+    color: #8b573e;
+}
+
+.profile-card label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 6px;
+}
+
+.profile-card input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.profile-card button {
+    width: 100%;
+    margin-top: 20px;
+}
+
+
+.profile-card input[type="checkbox"] {
+    width: auto;
+    padding: 0;
+    margin-right: 8px;
+    accent-color: #8b573e;
+}
+
+.profile-card .remember-me {
+    display: flex;
+    align-items: center;
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+
 
 
 
