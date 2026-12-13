@@ -251,6 +251,90 @@ nav a:hover {
 }
 
 
+
+.messages-page {
+    padding: 50px 20px;
+    text-align: center;
+    min-height: 75vh;
+    background: #fffaf5;
+}
+
+.messages-page h1 {
+    color: #8b573e;
+    margin-bottom: 25px;
+}
+
+.chat-box {
+    max-width: 600px;
+    margin: auto;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+
+.chat-header {
+    background: #f3e1d5;
+    padding: 18px;
+    text-align: left;
+}
+
+.chat-header p {
+    color: green;
+    font-size: 13px;
+}
+
+.chat-messages {
+    height: 300px;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.message {
+    padding: 12px 16px;
+    border-radius: 15px;
+    max-width: 75%;
+}
+
+.received {
+    background: #f3e1d5;
+    align-self: flex-start;
+}
+
+.sent {
+    background: #d68c65;
+    color: white;
+    align-self: flex-end;
+}
+
+.chat-input {
+    display: flex;
+    padding: 15px;
+    gap: 10px;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.chat-input button,
+.profile-card button {
+    background: #bd7958;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+
+
 .footer {
     background: #704b3b;
     color: white;
