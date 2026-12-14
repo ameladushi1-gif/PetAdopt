@@ -46,24 +46,56 @@ favoriteButtons.forEach(function(button) {
 
 });
 
+let adoptionPage = document.querySelector("#adoption-page");
 
+if (adoptionPage) {
 
-let adoptButtons = document.querySelectorAll(".adopt-btn");
+    let successPage = document.querySelector("#success-page");
+    let homeSections = document.querySelectorAll(".hero, .pets-section, .about");
+    let selectedPet = "";
 
-adoptButtons.forEach(function(button) {
+    function showView(view) {
+        homeSections.forEach(function(section) {
+            section.style.display = view === "home" ? "" : "none";
+        });
+        adoptionPage.style.display = view === "adoption" ? "block" : "none";
+        successPage.style.display = view === "success" ? "block" : "none";
+    }
 
-    button.addEventListener("click", function() {
+    document.querySelectorAll(".adopt-btn").forEach(function(button) {
+        button.addEventListener("click", function() {
+            let card = button.closest(".pet-card");
+            let image = card.querySelector("img");
+            selectedPet = card.querySelector("h3").textContent;
 
-        let petCard = button.closest(".pet-card");
+            document.querySelector("#adoption-image").src = image.src;
+            document.querySelector("#adoption-name").textContent = selectedPet;
+            document.querySelector("#adoption-info").innerHTML =
+                "<p>" + card.querySelector("p").textContent + "</p>";
 
-        let petName = petCard.querySelector("h3").textContent;
-
-        alert("Thank you for choosing " + petName +
-              "! We will contact you soon.");
-
+            showView("adoption");
+            window.scrollTo(0, 0);
+        });
     });
 
-});
+    document.querySelector("#back-btn").addEventListener("click", function() {
+        showView("home");
+        document.querySelector("#pets").scrollIntoView();
+    });
+
+    document.querySelector("#confirm-adoption").addEventListener("click", function() {
+        document.querySelector("#success-message").textContent =
+            "Thank you for adopting " + selectedPet + "! We will contact you soon.";
+        showView("success");
+        window.scrollTo(0, 0);
+    });
+
+    document.querySelector("#success-page .btn").addEventListener("click", function(event) {
+        event.preventDefault();
+        showView("home");
+        document.querySelector("#pets").scrollIntoView();
+    });
+}
 
 
 let searchInput = document.querySelector("#search");
@@ -294,10 +326,8 @@ showFavorites();
 
 //messages
 
-
 let messageInput = document.getElementById("messageInput");
 let chatMessages = document.getElementById("chatMessages");
-
 
 function sendMessage() {
     let message = messageInput.value.trim();
@@ -310,146 +340,106 @@ function sendMessage() {
         chatMessages.appendChild(newMessage);
         messageInput.value = "";
     }
-
 }
 
-messageInput.addEventListener("keyup", function(event) {
-    if (event.key === "Enter") {
-        sendMessage();
-    }
-
-});
-
-
+if (messageInput) {
+    messageInput.addEventListener("keyup", function(event) {
+        if (event.key === "Enter") {
+            sendMessage();
+        }
+    });
+}
 
 
 //Login
 
 function togglePassword() {
-
     let passwordInput = document.getElementById("loginPassword");
 
     if (passwordInput.type === "password") {
-
         passwordInput.type = "text";
-
     } else {
-
         passwordInput.type = "password";
-
     }
-
 }
-
-
 
 let rememberMe = document.getElementById("rememberMe");
 let emailInput = document.getElementById("loginEmail");
 
+if (emailInput) {
 
-if (localStorage.getItem("savedEmail")) {
-
-    emailInput.value = localStorage.getItem("savedEmail");
-
-    rememberMe.checked = true;
-
-}
-
-
-
-let loginForm = document.querySelector("form");
-
-loginForm.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    let email = emailInput.value;
-    let password = document.getElementById("loginPassword").value;
-
-    if (email === "" || password === "") {
-
-        alert("Please fill in all fields!");
-
-    } else {
-
-        if (rememberMe.checked) {
-
-            localStorage.setItem("savedEmail", email);
-
-        } else {
-
-            localStorage.removeItem("savedEmail");
-
-        }
-
-        alert("Login successful! Welcome to Pet Adopt.");
-
+    if (localStorage.getItem("savedEmail")) {
+        emailInput.value = localStorage.getItem("savedEmail");
+        rememberMe.checked = true;
     }
 
-});
+    let loginForm = document.querySelector("form");
+
+    loginForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        let email = emailInput.value;
+        let password = document.getElementById("loginPassword").value;
+
+        if (email === "" || password === "") {
+            alert("Please fill in all fields!");
+        } else {
+            if (rememberMe.checked) {
+                localStorage.setItem("savedEmail", email);
+            } else {
+                localStorage.removeItem("savedEmail");
+            }
+            alert("Login successful! Welcome to Pet Adopt.");
+        }
+    });
+}
 
 
 //register
 
-let registerForm = document.querySelector("form");
+if (document.getElementById("fullName")) {
 
-registerForm.addEventListener("submit", function(event) {
+    let registerForm = document.querySelector("form");
 
-    event.preventDefault();
+    registerForm.addEventListener("submit", function(event) {
+        event.preventDefault();
 
-    let fullName = document.getElementById("fullName").value;
-    let email = document.getElementById("registerEmail").value;
-    let password = document.getElementById("registerPassword").value;
-    let confirmPassword = document.getElementById("confirmPassword").value;
-    let phone = document.getElementById("phone").value;
-    let city = document.getElementById("city").value;
-    let terms = document.getElementById("terms").checked;
+        let fullName = document.getElementById("fullName").value;
+        let email = document.getElementById("registerEmail").value;
+        let password = document.getElementById("registerPassword").value;
+        let confirmPassword = document.getElementById("confirmPassword").value;
+        let phone = document.getElementById("phone").value;
+        let city = document.getElementById("city").value;
+        let terms = document.getElementById("terms").checked;
+        let gender = document.querySelector('input[name="gender"]:checked');
 
+        if (password !== confirmPassword) {
+            alert("Passwords do not match!");
+            return;
+        }
 
+        if (gender === null) {
+            alert("Please select your gender!");
+            return;
+        }
 
-    let gender = document.querySelector('input[name="gender"]:checked');
+        if (terms === false) {
+            alert("Please accept Terms and Conditions!");
+            return;
+        }
 
+        let user = {
+            fullName: fullName,
+            email: email,
+            phone: phone,
+            city: city,
+            gender: gender.value
+        };
 
-    if (password !== confirmPassword) {
+        localStorage.setItem("user", JSON.stringify(user));
 
-        alert("Passwords do not match!");
+        alert("Your account has been created successfully!");
 
-        return;
-
-    }
-
-    if (gender === null) {
-
-        alert("Please select your gender!");
-
-        return;
-
-    }
-
-
-    if (terms === false) {
-
-        alert("Please accept Terms and Conditions!");
-
-        return;
-
-    }
-
-    let user = {
-
-        fullName: fullName,
-        email: email,
-        phone: phone,
-        city: city,
-        gender: gender.value
-
-    };
-    
-    localStorage.setItem("user", JSON.stringify(user));
-
-    alert("Your account has been created successfully!");
-
-    registerForm.reset();
-
-});
-
+        registerForm.reset();
+    });
+}
