@@ -532,7 +532,6 @@ nav a:hover {
 }
 
 
-/* MY PROFILE PAGE */
 
 .my-profile {
     background-color: #fffaf5;
@@ -548,8 +547,6 @@ nav a:hover {
     grid-template-columns: 0.9fr 1.1fr;
     gap: 25px;
 }
-
-/* PERSONAL PROFILE */
 
 .personal-card {
     background-color: white;
@@ -631,9 +628,6 @@ nav a:hover {
     font-weight: 600;
 }
 
-
-/* MY ACTIVITY */
-
 .activity-panel {
     background-color: white;
     padding: 30px;
@@ -642,7 +636,7 @@ nav a:hover {
 }
 
 .activity-heading {
-    margin-bottom: 25px;
+    margin-bottom: 40px;
 }
 
 .activity-heading h2 {
@@ -679,15 +673,7 @@ nav a:hover {
 }
 
 .activity-icon {
-    width: 45px;
-    height: 45px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: #eee7df;
-    color: #444;
-    border-radius: 9px;
-    font-size: 24px;
+    display: none;
 }
 
 .activity-content {
@@ -710,9 +696,6 @@ nav a:hover {
     font-size: 22px;
 }
 
-
-/* PROFILE NOTE */
-
 .profile-note {
     margin-top: 25px;
     padding: 20px;
@@ -733,14 +716,11 @@ nav a:hover {
     line-height: 1.6;
 }
 
-
-/* LOG OUT */
-
 .profile-logout {
     display: inline-block;
     margin-top: 22px;
     padding: 11px 22px;
-    background-color: #444;
+    background-color: #d68c65;
     color: white;
     text-decoration: none;
     border-radius: 7px;
@@ -750,8 +730,6 @@ nav a:hover {
 .profile-logout:hover {
     background-color: #29233d;
 }
-
-
 
 .remove-btn {
     background-color: #d68c65;
