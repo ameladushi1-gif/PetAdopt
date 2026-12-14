@@ -204,7 +204,6 @@ nav a:hover {
     color: white;
 }
 
-
 .about {
     text-align: center;
     padding: 65px 10%;
@@ -750,4 +749,19 @@ nav a:hover {
 
 .profile-logout:hover {
     background-color: #29233d;
+}
+
+
+
+.remove-btn {
+    background-color: #d68c65;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.remove-btn:hover {
+    background-color: #9f6748;
 }
