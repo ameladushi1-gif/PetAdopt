@@ -360,28 +360,17 @@ if (localStorage.getItem("savedEmail")) {
 let loginForm = document.querySelector("form");
 
 loginForm.addEventListener("submit", function(event) {
-
     event.preventDefault();
-
     let email = emailInput.value;
     let password = document.getElementById("loginPassword").value;
-
     if (email === "" || password === "") {
-
         alert("Please fill in all fields!");
-
     } else {
-
         if (rememberMe.checked) {
-
             localStorage.setItem("savedEmail", email);
-
         } else {
-
             localStorage.removeItem("savedEmail");
-
         }
-
         alert("Login successful! Welcome to Pet Adopt.");
 
     }
@@ -404,39 +393,28 @@ registerForm.addEventListener("submit", function(event) {
     let phone = document.getElementById("phone").value;
     let city = document.getElementById("city").value;
     let terms = document.getElementById("terms").checked;
-
-
-
     let gender = document.querySelector('input[name="gender"]:checked');
 
 
     if (password !== confirmPassword) {
-
         alert("Passwords do not match!");
-
         return;
-
     }
 
     if (gender === null) {
-
         alert("Please select your gender!");
-
         return;
 
     }
 
 
     if (terms === false) {
-
         alert("Please accept Terms and Conditions!");
-
         return;
 
     }
 
     let user = {
-
         fullName: fullName,
         email: email,
         phone: phone,
@@ -452,4 +430,6 @@ registerForm.addEventListener("submit", function(event) {
     registerForm.reset();
 
 });
+
+
 
