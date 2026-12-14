@@ -363,18 +363,18 @@ function togglePassword() {
     }
 }
 
+
 let rememberMe = document.getElementById("rememberMe");
 let emailInput = document.getElementById("loginEmail");
 
-if (emailInput) {
+if (emailInput && rememberMe && localStorage.getItem("savedEmail")) {
+    emailInput.value = localStorage.getItem("savedEmail");
+    rememberMe.checked = true;
+}
 
-    if (localStorage.getItem("savedEmail")) {
-        emailInput.value = localStorage.getItem("savedEmail");
-        rememberMe.checked = true;
-    }
+let loginForm = emailInput ? emailInput.closest("form") : null;
 
-    let loginForm = document.querySelector("form");
-
+if (loginForm && rememberMe) {
     loginForm.addEventListener("submit", function(event) {
         event.preventDefault();
 
@@ -389,13 +389,12 @@ if (emailInput) {
             } else {
                 localStorage.removeItem("savedEmail");
             }
+
             alert("Login successful! Welcome to Pet Adopt.");
         }
     });
 }
 
-
-//register
 
 if (document.getElementById("fullName")) {
 
@@ -411,6 +410,7 @@ if (document.getElementById("fullName")) {
         let phone = document.getElementById("phone").value;
         let city = document.getElementById("city").value;
         let terms = document.getElementById("terms").checked;
+
         let gender = document.querySelector('input[name="gender"]:checked');
 
         if (password !== confirmPassword) {
