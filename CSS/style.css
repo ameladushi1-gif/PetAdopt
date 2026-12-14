@@ -383,6 +383,19 @@ nav a:hover {
     width: 100%;
     margin-top: 20px;
 }
+.favorite-btn img {
+    width: 22px;
+    height: 18px;
+    object-fit: contain;
+    display: block;
+    margin: auto;
+}
+.favorite-btn:hover {
+    background-color: #f8dce5;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+    transition: 0.3s ease;
+}
+}
 
 
 .profile-card input[type="checkbox"] {
